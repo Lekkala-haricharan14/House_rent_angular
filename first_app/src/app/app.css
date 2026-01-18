@@ -1,0 +1,54 @@
+main {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  padding: 22px 40px;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.brand-logo {
+  width: 45px;
+  height: 45px;
+  margin-right: 14px;
+  filter: drop-shadow(0 2px 4px rgba(14, 165, 233, 0.3));
+}
+
+.brand-name {
+  font-size: 2rem;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.content {
+  padding: 30px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 18px 20px;
+  }
+  
+  .brand-name {
+    font-size: 1.6rem;
+  }
+  
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+  }
+}

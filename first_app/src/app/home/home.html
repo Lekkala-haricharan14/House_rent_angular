@@ -1,0 +1,21 @@
+
+<section>
+  <form>
+    <input type="text" placeholder="Filter by city" #filter>
+    <button class="primary" type="button" (click)="filterResults(filter.value)">Search</button>
+  </form>
+</section>
+
+@if (isLoading()) {
+  <div class="loading">
+    <p>Loading housing locations...</p>
+  </div>
+} @else {
+  <section class="results">
+    @for (location of filteredLocationList(); track location.id) {
+      <app-housing-location [housingLocation]="location" />
+    } @empty {
+      <p class="no-results">No housing locations found matching your search.</p>
+    }
+  </section>
+}

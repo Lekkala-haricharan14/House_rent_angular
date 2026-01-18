@@ -1,0 +1,15 @@
+<div class="housing-card">
+  <h2>{{ housingLocation.name }}</h2>
+
+  <p>
+    📍 {{ housingLocation.city }}, {{ housingLocation.state }}
+  </p>
+
+  <p>
+    💰 Rent: {{ housingLocation.price | currency:'INR' }}
+  </p>
+
+  <a [routerLink]="['/details', housingLocation.id]">
+    View Details
+  </a>
+</div>

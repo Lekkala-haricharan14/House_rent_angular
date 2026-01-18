@@ -1,0 +1,13 @@
+import 'zone.js';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';  // ADD THIS
+import { AppComponent } from './app/app';
+import { routes } from './app/app.routes';
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideRouter(routes),
+    provideHttpClient()  // ADD THIS
+  ]
+}).catch(err => console.error(err));

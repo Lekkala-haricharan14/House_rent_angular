@@ -1,0 +1,61 @@
+@if (isLoading()) {
+  <div class="loading">
+    <p>Loading housing details...</p>
+  </div>
+} @else if (housingLocation(); as location) {
+  <article>
+    <img class="listing-photo" [src]="location.photo" [alt]="location.name"/>
+    <section class="listing-description">
+      <h2 class="listing-heading">{{ location.name }}</h2>
+      <p class="listing-location">📍 {{ location.city }}, {{ location.state }}</p>
+    </section>
+    <section class="listing-features">
+      <h2 class="section-heading">About this housing location</h2>
+      <ul>
+        <li>Units available: {{ location.availableUnits }}</li>
+        <li>Does this location have wifi: {{ location.wifi ? 'Yes' : 'No' }}</li>
+        <li>Does this location have laundry: {{ location.laundry ? 'Yes' : 'No' }}</li>
+      </ul>
+    </section>
+    <section class="listing-apply">
+      <h2 class="section-heading">Apply now to live here</h2>
+      
+      @if (submitSuccess()) {
+        <div class="success-message">
+          ✓ Application submitted successfully! We'll contact you soon.
+        </div>
+      }
+      
+      <form [formGroup]="applyForm" (submit)="submitApplication()">
+        <label for="first-name">First Name *</label>
+        <input id="first-name" type="text" formControlName="firstName">
+        @if (applyForm.get('firstName')?.invalid && applyForm.get('firstName')?.touched) {
+          <span class="error">First name is required</span>
+        }
+
+        <label for="last-name">Last Name *</label>
+        <input id="last-name" type="text" formControlName="lastName">
+        @if (applyForm.get('lastName')?.invalid && applyForm.get('lastName')?.touched) {
+          <span class="error">Last name is required</span>
+        }
+
+        <label for="email">Email *</label>
+        <input id="email" type="email" formControlName="email">
+        @if (applyForm.get('email')?.invalid && applyForm.get('email')?.touched) {
+          <span class="error">Valid email is required</span>
+        }
+
+        <button 
+          type="submit" 
+          class="primary" 
+          [disabled]="applyForm.invalid || isSubmitting()">
+          {{ isSubmitting() ? 'Submitting...' : 'Apply now' }}
+        </button>
+      </form>
+    </section>
+  </article>
+} @else {
+  <div class="error-message">
+    <p>Housing location not found.</p>
+  </div>
+}
